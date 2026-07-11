@@ -1,60 +1,113 @@
-# 🤖 Bedava AI - Ücretsiz Yapay Zeka Sohbet Sitesi
+# 🤖 Bedava AI - %100 Ücretsiz Yapay Zeka Sohbet Sitesi
 
-Dünyanın en iyi yapay zeka modellerini tamamen ücretsiz, API anahtarı olmadan kullanın! ChatGPT benzeri modern arayüz ile GPT-4o, Claude, Llama, Gemini ve daha fazlası parmağınızın ucunda.
+**https://bennsalim99.github.io/bedava-ai/**
+
+Dünyanın en iyi yapay zeka modellerini tamamen ücretsiz, API anahtarı olmadan, kayıt olmadan kullanın! ChatGPT benzeri modern arayüz ile 9 farklı AI modeli hizmetinizde.
 
 ## ✨ Özellikler
 
-- **🔓 Tamamen Ücretsiz** - API anahtarı gerekmez, kayıt olmanıza gerek yok
-- **🧠 6 Farklı AI Modeli**: GPT-4o, Claude 3.5, Llama 3.3, Mistral Large, Gemini Pro, Qwen 2.5
-- **🎨 Resim Üretme** - AI ile istediğiniz her şeyi resmedin
+- **🔓 Tamamen Ücretsiz** - API anahtarı gerekmez, kayıt yok, ücret yok, sınırsız kullanım
+- **🧠 9 Farklı AI Modeli**:
+  - ⚡ **GPT-4o Hızlı** - En hızlı ve genel amaçlı model
+  - ⭐ **GPT-4o Large** - Daha güçlü GPT-4o sürümü
+  - 🔍 **DeepSeek R1** - Akıl yürütme ve kodlama uzmanı
+  - 🔥 **Llama 3.3** - Meta'nın açık kaynak modeli
+  - 💨 **Mistral Large** - Hızlı ve verimli Fransız modeli
+  - 🎀 **Qwen Coder** - Alibaba'nın kodlama uzmanı modeli
+  - 🌐 **SearchGPT** - Web arama özellikli model (güncel bilgiler!)
+  - 🧠 **Claude 3.5** - Anthropic'in akıllı modeli
+  - 💎 **Gemini Pro** - Google'ın çok modlu modeli
+- **🎨 AI Resim Üretme** - Metinden yüksek kaliteli resimler oluşturun
+- **⚡ Canlı Akış (Streaming)** - Cevaplar anında kelime kelime gelir
+- **📝 Kod Desteği** - Sözdizimi renklendirme ve tek tıkla kopyalama
 - **💬 Sohbet Geçmişi** - Konuşmalarınız tarayıcınızda saklanır
-- **📱 Tamamen Mobil Uyumlu** - Her cihazda sorunsuz çalışır
-- **🎯 ChatGPT Tarzı Arayüz** - Modern ve kullanımı kolay
-- **📝 Kod Desteği** - Kod blokları renklendirme ile düzgün gösterilir
-- **🌍 Tamamen Türkçe Arayüz**
+- **📱 Tamamen Mobil Uyumlu** - Her ekranda mükemmel görünür
+- **🎯 ChatGPT Tarzı Modern Arayüz** - Karanlık tema, güzel animasyonlar
+- **🇹🇷 %100 Türkçe Arayüz**
+- **🛑 Durdur Butonu** - İstediğiniz anda cevabı iptal edin
+- **🔄 Otomatik Yedek Model** - Seçtiğiniz model çalışmazsa otomatik olarak GPT-4o'ya geçer
 
-## 🚀 Canlı Demo
+## 🚀 Canlı Kullanım
 
-GitHub Pages üzerinden canlı olarak kullanın: **https://[kullanıcı-adınız].github.io/bedava-ai/**
+Site şu anda yayında: **[https://bennsalim99.github.io/bedava-ai/](https://bennsalim99.github.io/bedava-ai/)**
+
+Hiçbir kurulum gerekmeden linke tıklayıp hemen kullanmaya başlayabilirsiniz!
 
 ## 🛠️ Nasıl Çalışır?
 
-Bu proje [Pollinations AI](https://pollinations.ai/) tarafından sağlanan ücretsiz, açık kaynak AI API'lerini kullanır. Tüm istekler doğrudan tarayıcınızdan yapılır — bir sunucuya ihtiyacınız yok!
+Bu proje [Pollinations AI](https://pollinations.ai/) tarafından sağlanan topluluk destekli, ücretsiz AI API'lerini kullanır. Tüm istekler doğrudan tarayıcınızdan yapılır — herhangi bir sunucu veya backend gerekmez!
 
 ### Kullanılan API'ler:
-- **Metin Üretimi**: `https://text.pollinations.ai/` (OpenAI, Anthropic, Meta, Mistral, Google modelleri)
-- **Resim Üretimi**: `https://image.pollinations.ai/` (Stable Diffusion)
+| API | Adres | Amaç |
+|-----|-------|------|
+| Pollinations Text | `https://text.pollinations.ai/` | 9+ farklı LLM ile sohbet |
+| Pollinations Image | `https://image.pollinations.ai/` | Stable Diffusion ile resim üretimi |
+
+Her iki API de tamamen **anonim** kullanıma açıktır, CORS desteği vardır ve API anahtarı gerektirmez.
 
 ## 🏃 Yerelde Çalıştırma
 
-1. Repoyu klonlayın:
+Site tamamen statik HTML/CSS/JavaScript'ten oluşur — çalıştırmak için sadece bir tarayıcı yeterlidir:
+
+1. Repoyu indirin veya klonlayın:
 ```bash
-git clone https://github.com/[kullanıcı-adınız]/bedava-ai.git
+git clone https://github.com/bennsalim99/bedava-ai.git
 cd bedava-ai
 ```
 
-2. `index.html` dosyasını tarayıcınızda açın — hepsi bu!
+2. `index.html` dosyasını çift tıklayarak tarayıcınızda açın — hepsi bu!
 
-Hiç bağımlılık yüklemeniz gerekmez, tüm kütüphaneler CDN üzerinden yüklenir:
-- Tailwind CSS
-- Font Awesome
+### Bağımlılıklar (CDN üzerinden otomatik yüklenir):
+- [Tailwind CSS](https://tailwindcss.com/) - Stil
+- [Font Awesome](https://fontawesome.com/) - İkonlar
+- [highlight.js](https://highlightjs.org/) - Kod renklendirme
 
 ## 📁 Proje Yapısı
 
 ```
 bedava-ai/
-├── index.html    # Ana HTML dosyası (tüm kod tek dosyada!)
+├── index.html    # Tüm uygulama tek bir HTML dosyasında!
+├── .nojekyll     # GitHub Pages için gerekli
 └── README.md     # Bu dosya
 ```
 
+## 💡 Kullanım İpuçları
+
+1. **Model Seçimi**: Sol menüden istediğiniz AI modelini seçebilirsiniz. Hızlı cevaplar için GPT-4o Hızlı, uzun metinler için GPT-4o Large, kod için Qwen Coder, güncel bilgiler için SearchGPT kullanın.
+2. **Resim Üretmek**: 📷 kamera ikonuna tıklayıp veya "AI Resim Üret" butonundan resim moduna geçin, sonra istediğiniz görseli tarif edin.
+3. **Kod Yazdırma**: Kod blokları otomatik olarak renklendirilir ve sağ üstündeki "Kopyala" butonu ile kolayca kopyalanabilir.
+4. **Web'de Arama**: SearchGPT modelini seçerseniz cevaplarda güncel web bilgileri kullanılır.
+5. **Durdurma**: Cevap gelirken gönderme butonu kırmızı durdurma butonuna dönüşür, istediğiniz anda iptal edebilirsiniz.
+
+## 🔧 Geliştirme
+
+Dosyayı istediğiniz gibi düzenleyebilirsiniz. Değişiklikleri GitHub'a yüklemek için:
+
+```bash
+git add .
+git commit -m "Yeni özellik: X"
+git push
+```
+
+GitHub Pages otomatik olarak güncellenecektir (1-2 dakika içinde).
+
 ## 📝 Lisans
 
-MIT Lisansı - Tamamen özgürce kullanabilir, değiştirebilir ve dağıtabilirsiniz.
+MIT Lisansı - Tamamen özgürce kullanabilir, kopyalayabilir, değiştirebilir ve dağıtabilirsiniz. Ticari kullanımda da tamamen ücretsizdir.
 
 ## 🤝 Katkıda Bulunma
 
-Hataları bildirmek veya yeni özellikler önermek için Issue açabilir, Pull Request gönderebilirsiniz.
+Hataları bildirmek, yeni özellikler önermek veya kod katkısı yapmak için:
+1. Bu repoyu fork'layın
+2. Yeni bir dal oluşturun (`git checkout -b yeni-ozellik`)
+3. Değişikliklerinizi commitleyin (`git commit -m 'Yeni özellik eklendi'`)
+4. Dalınıza push edin (`git push origin yeni-ozellik`)
+5. Bir Pull Request açın
+
+## ⭐ Destek
+
+Projeyi beğendiyseniz GitHub'da yıldız vermeyi unutmayın!
 
 ---
 
-⭐ Bu projeyi beğendiyseniz yıldız vermeyi unutmayın!
+**Tamamen ücretsiz, topluluk tarafından desteklenmektedir.** Herhangi bir sorun yaşarsanız GitHub Issues'dan bildirebilirsiniz.

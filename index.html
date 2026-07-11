@@ -3,262 +3,314 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bedava AI - Ücretsiz Yapay Zeka Sohbet</title>
+    <title>Bedava AI - %100 Ücretsiz Yapay Zeka Sohbet</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #0f172a 50%, #1e1b4b 100%);
             min-height: 100vh;
-            color: #fff;
+            color: #e2e8f0;
         }
         
         .chat-container {
-            height: calc(100vh - 140px);
+            height: calc(100vh - 150px);
             overflow-y: auto;
             scroll-behavior: smooth;
         }
         
-        .chat-container::-webkit-scrollbar {
-            width: 6px;
-        }
+        .chat-container::-webkit-scrollbar { width: 6px; }
+        .chat-container::-webkit-scrollbar-track { background: #0f172a; }
+        .chat-container::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #6366f1, #a855f7); border-radius: 3px; }
         
-        .chat-container::-webkit-scrollbar-track {
-            background: #1a1a2e;
-        }
+        .message { animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
         
-        .chat-container::-webkit-scrollbar-thumb {
-            background: #6366f1;
-            border-radius: 3px;
-        }
-        
-        .message {
-            animation: fadeIn 0.3s ease-in-out;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .typing-dot {
-            animation: typingBounce 1.4s infinite ease-in-out both;
-        }
-        
+        .typing-dot { animation: typingBounce 1.4s infinite ease-in-out both; }
         .typing-dot:nth-child(1) { animation-delay: -0.32s; }
         .typing-dot:nth-child(2) { animation-delay: -0.16s; }
-        
         @keyframes typingBounce {
             0%, 80%, 100% { transform: scale(0); }
             40% { transform: scale(1); }
         }
         
         .gradient-text {
-            background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+            background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
         
         .send-btn {
-            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
             transition: all 0.3s ease;
         }
+        .send-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(99, 102, 241, 0.5); }
+        .send-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
         
-        .send-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
-        }
-        
-        .send-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-        
-        .model-btn {
-            transition: all 0.2s ease;
-        }
-        
+        .model-btn { transition: all 0.2s ease; }
         .model-btn.active {
-            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-            border-color: #8b5cf6;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            border-color: #a855f7;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
         }
         
         .user-msg {
             background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
             margin-left: auto;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
         }
         
         .ai-msg {
-            background: rgba(30, 30, 60, 0.8);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(99, 102, 241, 0.2);
+            background: rgba(30, 27, 75, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
         }
         
         .glass {
-            background: rgba(30, 30, 60, 0.6);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(99, 102, 241, 0.15);
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.1);
         }
         
         pre {
-            background: #0d0d1a;
-            border-radius: 8px;
-            padding: 12px;
+            background: #0a0a1a !important;
+            border-radius: 10px;
+            padding: 16px;
             overflow-x: auto;
-            margin: 8px 0;
-            border: 1px solid rgba(99, 102, 241, 0.2);
+            margin: 10px 0;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            position: relative;
         }
         
-        code {
-            font-family: 'Consolas', 'Monaco', monospace;
+        pre code {
+            font-family: 'Consolas', 'Monaco', 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.6;
         }
         
-        .welcome-icon {
-            animation: float 3s ease-in-out infinite;
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #a5b4fc;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
         }
+        .copy-btn:hover { background: rgba(99, 102, 241, 0.4); }
         
+        .welcome-icon { animation: float 3s ease-in-out infinite; }
         @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-12px); }
         }
         
-        .sidebar {
-            transition: transform 0.3s ease;
-        }
-        
+        .sidebar { transition: transform 0.3s ease; }
         @media (max-width: 768px) {
-            .sidebar {
-                position: fixed;
-                left: -100%;
-                z-index: 50;
-            }
-            .sidebar.open {
-                left: 0;
-            }
+            .sidebar { position: fixed; left: -100%; z-index: 50; height: 100vh; }
+            .sidebar.open { left: 0; }
+        }
+        
+        .suggestion { transition: all 0.3s ease; }
+        .suggestion:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(99, 102, 241, 0.2); }
+        
+        .pulse-live { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+        }
+        
+        .thinking {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #a5b4fc;
+        }
+        
+        .img-msg img {
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .img-msg img:hover { transform: scale(1.02); }
+        
+        .model-badge {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            margin-left: 8px;
         }
     </style>
 </head>
 <body>
-    <div class="flex h-screen">
+    <div class="flex h-screen overflow-hidden">
         <!-- Sidebar -->
-        <aside id="sidebar" class="sidebar w-72 glass p-4 flex flex-col border-r border-indigo-500/20">
+        <aside id="sidebar" class="sidebar w-72 glass p-4 flex flex-col border-r border-purple-500/20 overflow-y-auto">
             <div class="flex items-center gap-3 mb-6">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg">
                     <i class="fas fa-robot text-xl"></i>
                 </div>
-                <h1 class="text-xl font-bold gradient-text">Bedava AI</h1>
+                <div>
+                    <h1 class="text-xl font-bold gradient-text">Bedava AI</h1>
+                    <p class="text-xs text-gray-500">%100 Ücretsiz</p>
+                </div>
             </div>
             
-            <button id="newChatBtn" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 transition-all flex items-center justify-center gap-2 font-medium mb-4">
+            <button id="newChatBtn" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 transition-all flex items-center justify-center gap-2 font-medium mb-4 shadow-lg">
                 <i class="fas fa-plus"></i>
                 Yeni Sohbet
             </button>
             
-            <div class="mb-4">
-                <label class="text-sm text-gray-400 mb-2 block">AI Modeli Seç</label>
-                <div class="grid grid-cols-2 gap-2">
-                    <button class="model-btn active py-2 px-3 rounded-lg border border-gray-600 text-sm" data-model="openai">
-                        <i class="fas fa-bolt mr-1"></i> GPT-4o
+            <div class="mb-5">
+                <label class="text-xs font-semibold text-gray-400 mb-3 block uppercase tracking-wider">AI Modelleri</label>
+                <div class="grid grid-cols-1 gap-2">
+                    <button class="model-btn active py-2.5 px-4 rounded-lg border border-gray-700/50 text-sm flex items-center gap-3 text-left" data-model="openai">
+                        <i class="fas fa-bolt text-yellow-400"></i>
+                        <span>GPT-4o Hızlı</span>
+                        <span class="ml-auto text-[10px] bg-green-500/20 text-green-400 px-1.5 py-0.5 rounded">En İyi</span>
                     </button>
-                    <button class="model-btn py-2 px-3 rounded-lg border border-gray-600 text-sm" data-model="claude">
-                        <i class="fas fa-brain mr-1"></i> Claude
+                    <button class="model-btn py-2.5 px-4 rounded-lg border border-gray-700/50 text-sm flex items-center gap-3 text-left" data-model="openai-large">
+                        <i class="fas fa-star text-blue-400"></i>
+                        <span>GPT-4o Large</span>
                     </button>
-                    <button class="model-btn py-2 px-3 rounded-lg border border-gray-600 text-sm" data-model="llama">
-                        <i class="fas fa-fire mr-1"></i> Llama 3
+                    <button class="model-btn py-2.5 px-4 rounded-lg border border-gray-700/50 text-sm flex items-center gap-3 text-left" data-model="deepseek">
+                        <i class="fas fa-search text-cyan-400"></i>
+                        <span>DeepSeek R1</span>
                     </button>
-                    <button class="model-btn py-2 px-3 rounded-lg border border-gray-600 text-sm" data-model="mistral">
-                        <i class="fas fa-wind mr-1"></i> Mistral
+                    <button class="model-btn py-2.5 px-4 rounded-lg border border-gray-700/50 text-sm flex items-center gap-3 text-left" data-model="llama">
+                        <i class="fas fa-fire text-orange-400"></i>
+                        <span>Llama 3.3</span>
                     </button>
-                    <button class="model-btn py-2 px-3 rounded-lg border border-gray-600 text-sm" data-model="gemini">
-                        <i class="fas fa-gem mr-1"></i> Gemini
+                    <button class="model-btn py-2.5 px-4 rounded-lg border border-gray-700/50 text-sm flex items-center gap-3 text-left" data-model="mistral">
+                        <i class="fas fa-wind text-teal-400"></i>
+                        <span>Mistral Large</span>
                     </button>
-                    <button class="model-btn py-2 px-3 rounded-lg border border-gray-600 text-sm" data-model="qwen">
-                        <i class="fas fa-star mr-1"></i> Qwen
+                    <button class="model-btn py-2.5 px-4 rounded-lg border border-gray-700/50 text-sm flex items-center gap-3 text-left" data-model="qwen">
+                        <i class="fas fa-star text-pink-400"></i>
+                        <span>Qwen Coder</span>
+                    </button>
+                    <button class="model-btn py-2.5 px-4 rounded-lg border border-gray-700/50 text-sm flex items-center gap-3 text-left" data-model="searchgpt">
+                        <i class="fas fa-globe text-emerald-400"></i>
+                        <span>SearchGPT</span>
+                        <span class="ml-auto text-[10px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded">Web</span>
+                    </button>
+                    <button class="model-btn py-2.5 px-4 rounded-lg border border-gray-700/50 text-sm flex items-center gap-3 text-left" data-model="claude-hybridspace">
+                        <i class="fas fa-brain text-purple-400"></i>
+                        <span>Claude 3.5</span>
+                    </button>
+                    <button class="model-btn py-2.5 px-4 rounded-lg border border-gray-700/50 text-sm flex items-center gap-3 text-left" data-model="gemini">
+                        <i class="fas fa-gem text-rose-400"></i>
+                        <span>Gemini Pro</span>
                     </button>
                 </div>
             </div>
             
             <div class="mb-4">
-                <label class="text-sm text-gray-400 mb-2 block">Özellikler</label>
+                <label class="text-xs font-semibold text-gray-400 mb-2 block uppercase tracking-wider">Özel Modlar</label>
                 <div class="space-y-2">
-                    <button id="imageGenBtn" class="w-full py-2 px-4 rounded-lg border border-pink-500/50 text-pink-400 hover:bg-pink-500/10 transition-all text-sm flex items-center gap-2">
+                    <button id="imageGenBtn" class="w-full py-2.5 px-4 rounded-lg border border-pink-500/30 text-pink-400 hover:bg-pink-500/10 transition-all text-sm flex items-center gap-3">
                         <i class="fas fa-image"></i>
-                        Resim Üret
+                        AI Resim Üret
                     </button>
                 </div>
             </div>
             
-            <div class="flex-1 overflow-y-auto">
-                <label class="text-sm text-gray-400 mb-2 block">Geçmiş Sohbetler</label>
-                <div id="chatHistory" class="space-y-2">
+            <div class="flex-1">
+                <label class="text-xs font-semibold text-gray-400 mb-2 block uppercase tracking-wider">Sohbet Geçmişi</label>
+                <div id="chatHistory" class="space-y-1.5 max-h-64 overflow-y-auto">
                 </div>
             </div>
             
-            <div class="mt-auto pt-4 border-t border-gray-700">
-                <div class="text-xs text-gray-500 text-center">
-                    <i class="fas fa-check-circle text-green-500"></i>
-                    Tamamen Ücretsiz - API Anahtarı Gerekmez
+            <div class="mt-auto pt-4 border-t border-gray-800">
+                <div class="text-xs text-gray-500 text-center space-y-1">
+                    <div><i class="fas fa-check-circle text-green-500 mr-1"></i> API Anahtarı Gerekmez</div>
+                    <div><i class="fas fa-infinity text-blue-500 mr-1"></i> Sınırsız Kullanım</div>
+                    <div><i class="fas fa-globe text-purple-500 mr-1"></i> Kayıt Olmadan</div>
                 </div>
             </div>
         </aside>
         
         <!-- Main Chat Area -->
-        <main class="flex-1 flex flex-col">
+        <main class="flex-1 flex flex-col overflow-hidden">
             <!-- Header -->
-            <header class="glass px-6 py-4 flex items-center justify-between border-b border-indigo-500/20">
-                <button id="menuBtn" class="md:hidden text-2xl">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <div class="flex items-center gap-3">
-                    <span class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
-                    <span class="font-medium" id="currentModel">GPT-4o</span>
-                    <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">Çevrimiçi</span>
+            <header class="glass px-6 py-4 flex items-center justify-between border-b border-purple-500/20">
+                <div class="flex items-center gap-4">
+                    <button id="menuBtn" class="md:hidden text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="flex items-center gap-3">
+                        <span class="w-2.5 h-2.5 bg-green-500 rounded-full pulse-live"></span>
+                        <span class="font-medium" id="currentModel">GPT-4o Hızlı</span>
+                        <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full font-medium">Çevrimiçi</span>
+                    </div>
                 </div>
-                <button id="clearBtn" class="text-gray-400 hover:text-white transition-colors" title="Sohbeti Temizle">
-                    <i class="fas fa-trash"></i>
-                </button>
+                <div class="flex items-center gap-3">
+                    <a href="https://github.com/bennsalim99/bedava-ai" target="_blank" class="text-gray-400 hover:text-white transition-colors" title="GitHub">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <button id="clearBtn" class="text-gray-400 hover:text-red-400 transition-colors p-2 rounded-lg hover:bg-red-500/10" title="Sohbeti Temizle">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
             </header>
             
             <!-- Messages -->
             <div id="chatContainer" class="chat-container px-4 md:px-8 py-6">
                 <!-- Welcome Screen -->
-                <div id="welcomeScreen" class="h-full flex flex-col items-center justify-center text-center">
-                    <div class="welcome-icon w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center mb-6">
-                        <i class="fas fa-comments text-4xl"></i>
+                <div id="welcomeScreen" class="min-h-full flex flex-col items-center justify-center text-center py-8">
+                    <div class="welcome-icon w-28 h-28 rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center mb-8 shadow-2xl">
+                        <i class="fas fa-magic text-5xl"></i>
                     </div>
-                    <h2 class="text-3xl font-bold mb-3 gradient-text">Bedava AI'ya Hoş Geldin!</h2>
-                    <p class="text-gray-400 mb-8 max-w-md">Dünyanın en iyi yapay zeka modellerini tamamen ücretsiz kullan. API anahtarı gerekmez, kayıt gerekmez, sınırsız sohbet et.</p>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Bedava AI</h2>
+                    <p class="text-gray-400 mb-10 max-w-lg text-lg">Dünyanın en iyi yapay zeka modellerini tamamen ücretsiz kullan. API anahtarı yok, kayıt yok, ücret yok.</p>
                     
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl w-full px-4">
-                        <button class="suggestion glass p-4 rounded-xl text-left hover:border-indigo-500/50 transition-all" data-prompt="Bana Python ile yapay zeka hakkında detaylı bilgi ver ve basit bir örnek kod yaz">
-                            <i class="fas fa-code text-indigo-400 mb-2 text-xl"></i>
-                            <p class="font-medium">Kod Yazdır</p>
-                            <p class="text-sm text-gray-400">Herhangi bir dilde kod yazdır ve açıkla</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl w-full px-4">
+                        <button class="suggestion glass p-5 rounded-2xl text-left hover:border-indigo-500/50 cursor-pointer" data-prompt="Bana Python ile basit bir yapay zeka örneği yaz, adım adım açıkla">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center mb-3">
+                                <i class="fas fa-code text-indigo-400 text-xl"></i>
+                            </div>
+                            <p class="font-semibold mb-1">Kod Yazdır</p>
+                            <p class="text-sm text-gray-400">Her dilde kod yaz, hatalarını düzelt</p>
                         </button>
-                        <button class="suggestion glass p-4 rounded-xl text-left hover:border-indigo-500/50 transition-all" data-prompt="Geleceğin teknolojileri hakkında 500 kelimelik bir makale yaz">
-                            <i class="fas fa-pen-fancy text-purple-400 mb-2 text-xl"></i>
-                            <p class="font-medium">Makale Yazdır</p>
-                            <p class="text-sm text-gray-400">Her konuda özgün metinler oluştur</p>
+                        <button class="suggestion glass p-5 rounded-2xl text-left hover:border-purple-500/50 cursor-pointer" data-prompt="Yapay zeka ve gelecek hakkında 500 kelimelik etkileyici bir makale yaz">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-3">
+                                <i class="fas fa-pen-fancy text-purple-400 text-xl"></i>
+                            </div>
+                            <p class="font-semibold mb-1">Metin Yazdır</p>
+                            <p class="text-sm text-gray-400">Makale, şiir, hikaye, e-posta</p>
                         </button>
-                        <button class="suggestion glass p-4 rounded-xl text-left hover:border-pink-500/50 transition-all" data-prompt="Dağ manzaralı güzel bir gölün yağlı boya tarzı resmini yap">
-                            <i class="fas fa-image text-pink-400 mb-2 text-xl"></i>
-                            <p class="font-medium">Resim Yaptır</p>
-                            <p class="text-sm text-gray-400">Hayal ettiğin her şeyi resmet</p>
+                        <button class="suggestion glass p-5 rounded-2xl text-left hover:border-pink-500/50 cursor-pointer" data-prompt="IMAGE: Gün batımında dağların yansıdığı sakin bir göl, yağlı boya tarzı">
+                            <div class="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center mb-3">
+                                <i class="fas fa-camera text-pink-400 text-xl"></i>
+                            </div>
+                            <p class="font-semibold mb-1">Resim Yaptır</p>
+                            <p class="text-sm text-gray-400">Hayal ettiğin her şeyi AI çizsin</p>
                         </button>
-                        <button class="suggestion glass p-4 rounded-xl text-left hover:border-yellow-500/50 transition-all" data-prompt="Bana karmaşık matematik problemlerini adım adım açıkla">
-                            <i class="fas fa-calculator text-yellow-400 mb-2 text-xl"></i>
-                            <p class="font-medium">Problem Çöz</p>
-                            <p class="text-sm text-gray-400">Matematik, mantık ve bilmece çöz</p>
+                        <button class="suggestion glass p-5 rounded-2xl text-left hover:border-emerald-500/50 cursor-pointer" data-prompt="Bugün Türkiye'de ve dünyada neler oluyor? Güncel haberleri özetle">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center mb-3">
+                                <i class="fas fa-globe text-emerald-400 text-xl"></i>
+                            </div>
+                            <p class="font-semibold mb-1">Web'de Ara</p>
+                            <p class="text-sm text-gray-400">SearchGPT ile güncel bilgi al</p>
                         </button>
+                    </div>
+                    
+                    <div class="mt-10 flex flex-wrap justify-center gap-4 text-xs text-gray-500">
+                        <span><i class="fas fa-shield-alt text-green-500 mr-1"></i> Güvenli</span>
+                        <span><i class="fas fa-bolt text-yellow-500 mr-1"></i> Hızlı</span>
+                        <span><i class="fas fa-heart text-pink-500 mr-1"></i> Tamamen Ücretsiz</span>
                     </div>
                 </div>
                 
@@ -267,40 +319,54 @@
             </div>
             
             <!-- Input Area -->
-            <div class="px-4 md:px-8 py-4 glass border-t border-indigo-500/20">
+            <div class="px-4 md:px-8 py-4 glass border-t border-purple-500/20">
                 <div class="max-w-4xl mx-auto">
-                    <div class="flex items-end gap-3 bg-gray-900/50 rounded-2xl border border-gray-700 focus-within:border-indigo-500 transition-all p-2">
-                        <button id="imageModeBtn" class="p-3 rounded-xl hover:bg-gray-800 transition-colors text-gray-400 hover:text-pink-400" title="Resim Modu">
-                            <i class="fas fa-camera"></i>
+                    <div class="flex items-end gap-3 bg-slate-900/70 rounded-2xl border border-slate-700/50 focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all p-2">
+                        <button id="imageModeBtn" class="p-3 rounded-xl hover:bg-slate-800 transition-colors text-gray-400 hover:text-pink-400 flex-shrink-0" title="Resim Modu">
+                            <i class="fas fa-camera text-lg"></i>
                         </button>
                         <textarea 
                             id="userInput" 
-                            placeholder="Her şeyi sor... (Shift+Enter ile yeni satır)"
+                            placeholder="Mesajını yaz... (Shift+Enter yeni satır)"
                             rows="1"
-                            class="flex-1 bg-transparent resize-none outline-none text-white placeholder-gray-500 py-3 px-2 max-h-32"
+                            class="flex-1 bg-transparent resize-none outline-none text-white placeholder-gray-500 py-3 px-2 max-h-40 text-[15px]"
                         ></textarea>
-                        <button id="sendBtn" class="send-btn p-3 rounded-xl text-white" disabled>
+                        <button id="sendBtn" class="send-btn p-3.5 rounded-xl text-white flex-shrink-0" disabled>
                             <i class="fas fa-paper-plane"></i>
                         </button>
                     </div>
-                    <p class="text-xs text-gray-500 text-center mt-2">
-                        Bedava AI, Pollinations AI altyapısını kullanır • Tamamen ücretsizdir
+                    <p class="text-xs text-gray-500 text-center mt-3">
+                        Bedava AI • Pollinations AI destekli • Ücretsiz ve açık kaynak
                     </p>
                 </div>
             </div>
         </main>
     </div>
     
-    <!-- Mobile Overlay -->
-    <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+    <div id="overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden md:hidden"></div>
 
     <script>
+        // Configuration
+        const MODELS = {
+            'openai': { name: 'GPT-4o Hızlı', icon: 'bolt', color: 'yellow' },
+            'openai-large': { name: 'GPT-4o Large', icon: 'star', color: 'blue' },
+            'deepseek': { name: 'DeepSeek R1', icon: 'search', color: 'cyan' },
+            'llama': { name: 'Llama 3.3', icon: 'fire', color: 'orange' },
+            'mistral': { name: 'Mistral Large', icon: 'wind', color: 'teal' },
+            'qwen': { name: 'Qwen Coder', icon: 'code', color: 'pink' },
+            'searchgpt': { name: 'SearchGPT', icon: 'globe', color: 'emerald' },
+            'claude-hybridspace': { name: 'Claude 3.5', icon: 'brain', color: 'purple' },
+            'gemini': { name: 'Gemini Pro', icon: 'gem', color: 'rose' },
+        };
+        
         // State
         let currentModel = 'openai';
         let isGenerating = false;
         let imageMode = false;
-        let chatHistory = JSON.parse(localStorage.getItem('chatHistory') || '[]');
+        let controller = null;
+        let chatHistory = JSON.parse(localStorage.getItem('bedavaAI_history') || '[]');
         let currentChatId = Date.now().toString();
+        let conversationContext = [];
         
         // DOM Elements
         const chatContainer = document.getElementById('chatContainer');
@@ -316,26 +382,17 @@
         const currentModelLabel = document.getElementById('currentModel');
         const imageModeBtn = document.getElementById('imageModeBtn');
         const chatHistoryDiv = document.getElementById('chatHistory');
-        const modelBtns = document.querySelectorAll('.model-btn');
-        
-        // Model names mapping
-        const modelNames = {
-            'openai': 'GPT-4o',
-            'claude': 'Claude 3.5',
-            'llama': 'Llama 3.3',
-            'mistral': 'Mistral Large',
-            'gemini': 'Gemini Pro',
-            'qwen': 'Qwen 2.5'
-        };
+        const imageGenBtn = document.getElementById('imageGenBtn');
         
         // Initialize
         updateSendButton();
         renderChatHistory();
+        userInput.focus();
         
         // Auto-resize textarea
         userInput.addEventListener('input', () => {
             userInput.style.height = 'auto';
-            userInput.style.height = Math.min(userInput.scrollHeight, 128) + 'px';
+            userInput.style.height = Math.min(userInput.scrollHeight, 160) + 'px';
             updateSendButton();
         });
         
@@ -344,37 +401,50 @@
         }
         
         // Model selection
-        modelBtns.forEach(btn => {
+        document.querySelectorAll('.model-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                modelBtns.forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.model-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 currentModel = btn.dataset.model;
-                currentModelLabel.textContent = modelNames[currentModel];
+                currentModelLabel.textContent = MODELS[currentModel]?.name || 'AI';
+                closeSidebar();
+                userInput.focus();
             });
         });
         
         // Image mode toggle
-        imageModeBtn.addEventListener('click', () => {
-            imageMode = !imageMode;
+        function toggleImageMode(force) {
+            imageMode = force !== undefined ? force : !imageMode;
             if (imageMode) {
                 imageModeBtn.classList.add('text-pink-400', 'bg-pink-500/10');
-                userInput.placeholder = "Resim tarif et... (Örn: Dağlarda gün batımı)";
+                userInput.placeholder = "Resim tarifini yaz... (Örn: Uzayda yürüyen kedi, fotogerçekçi)";
+                imageGenBtn.classList.add('bg-pink-500/10', 'border-pink-500/60');
             } else {
                 imageModeBtn.classList.remove('text-pink-400', 'bg-pink-500/10');
-                userInput.placeholder = "Her şeyi sor... (Shift+Enter ile yeni satır)";
+                userInput.placeholder = "Mesajını yaz... (Shift+Enter yeni satır)";
+                imageGenBtn.classList.remove('bg-pink-500/10', 'border-pink-500/60');
             }
-        });
+        }
+        
+        imageModeBtn.addEventListener('click', () => toggleImageMode());
+        imageGenBtn.addEventListener('click', () => { toggleImageMode(true); closeSidebar(); userInput.focus(); });
         
         // Suggestion buttons
         document.querySelectorAll('.suggestion').forEach(btn => {
             btn.addEventListener('click', () => {
-                userInput.value = btn.dataset.prompt;
+                const prompt = btn.dataset.prompt;
+                if (prompt.startsWith('IMAGE:')) {
+                    toggleImageMode(true);
+                    userInput.value = prompt.replace('IMAGE:', '').trim();
+                } else {
+                    userInput.value = prompt;
+                }
                 updateSendButton();
                 sendMessage();
             });
         });
         
-        // Send message on Enter (Shift+Enter for new line)
+        // Keyboard shortcuts
         userInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
@@ -385,94 +455,230 @@
         sendBtn.addEventListener('click', sendMessage);
         
         async function sendMessage() {
-            const message = userInput.value.trim();
+            let message = userInput.value.trim();
             if (!message || isGenerating) return;
+            
+            const isImageRequest = imageMode;
+            if (isImageRequest && message.toUpperCase().startsWith('IMAGE:')) {
+                message = message.replace(/^IMAGE:\s*/i, '');
+            }
             
             welcomeScreen.style.display = 'none';
             addMessage(message, 'user');
+            conversationContext.push({ role: 'user', content: message });
             
             userInput.value = '';
             userInput.style.height = 'auto';
             updateSendButton();
             
             isGenerating = true;
-            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            sendBtn.innerHTML = '<i class="fas fa-stop"></i>';
+            sendBtn.disabled = false;
+            
+            const stopBtnHandler = () => {
+                if (controller) controller.abort();
+                isGenerating = false;
+                sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                updateSendButton();
+                sendBtn.removeEventListener('click', stopBtnHandler);
+                sendBtn.addEventListener('click', sendMessage);
+            };
+            sendBtn.removeEventListener('click', sendMessage);
+            sendBtn.addEventListener('click', stopBtnHandler);
             
             const typingId = showTyping();
             
             try {
-                if (imageMode) {
-                    // Generate image using Pollinations Image API - FREE NO KEY
-                    const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(message)}?width=1024&height=1024&nologo=true&seed=${Date.now()}`;
+                if (isImageRequest) {
+                    // Image generation - Pollinations Images
+                    const seed = Math.floor(Math.random() * 1000000);
+                    const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(message)}?width=1024&height=1024&nologo=true&enhance=true&seed=${seed}`;
+                    
+                    // Preload image
+                    await new Promise((resolve, reject) => {
+                        const img = new Image();
+                        img.onload = resolve;
+                        img.onerror = reject;
+                        img.src = imageUrl;
+                        setTimeout(resolve, 15000); // fallback timeout
+                    });
                     
                     removeTyping(typingId);
                     addImageMessage(imageUrl, message);
                     saveToHistory(message, imageUrl, 'image');
+                    conversationContext.push({ role: 'assistant', content: `[Resim üretildi: ${message}]`, type: 'image' });
+                    toggleImageMode(false);
                 } else {
-                    // Generate text using Pollinations Text API - FREE NO KEY
-                    const systemPrompt = "Sen yardımsever bir yapay zeka asistanısın. Türkçe cevap ver. Kodları uygun formatta yaz. Açık ve anlaşılır ol.";
-                    const apiUrl = `https://text.pollinations.ai/${encodeURIComponent(message)}?model=${currentModel}&system=${encodeURIComponent(systemPrompt)}`;
+                    // Text generation - Pollinations Text API
+                    const systemPrompt = `Sen yardımsever, akıllı ve arkadaş canlısı bir Türkçe yapay zeka asistanısın. Adın Bedava AI. 
+Cevaplarını her zaman Türkçe ver. Kodları uygun biçimlendir. Açık, anlaşılır ve yararlı ol.
+Eğer bir sorunun cevabını bilmiyorsan bunu dürüstçe söyle, uydurma.
+Güncel konular için gerçek bilgilere dayanarak cevap ver.
+Türkçe'nin yanı sıra kodlama dillerinde de uzmansın.`;
                     
-                    const response = await fetch(apiUrl);
-                    const text = await response.text();
+                    // Build context (last 10 messages)
+                    const contextMessages = conversationContext.slice(-10).map(m => {
+                        if (m.type === 'image') return `${m.role === 'user' ? 'Kullanıcı' : 'Asistan'}: ${m.content} (resim)`;
+                        return `${m.role === 'user' ? 'Kullanıcı' : 'Asistan'}: ${m.content}`;
+                    }).join('\n');
+                    
+                    const fullPrompt = `${contextMessages}\nAsistan:`;
+                    
+                    controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 60000);
+                    
+                    // Try primary model first, fallback to alternate if fails
+                    const modelToUse = currentModel;
+                    const apiUrl = `https://text.pollinations.ai/${encodeURIComponent(fullPrompt)}?model=${modelToUse}&system=${encodeURIComponent(systemPrompt)}&seed=${Date.now()}&json=false`;
+                    
+                    let response;
+                    try {
+                        response = await fetch(apiUrl, { signal: controller.signal });
+                    } catch (e) {
+                        // Fallback to openai if model fails
+                        clearTimeout(timeoutId);
+                        controller = new AbortController();
+                        const fallbackUrl = `https://text.pollinations.ai/${encodeURIComponent(fullPrompt)}?model=openai&system=${encodeURIComponent(systemPrompt)}&seed=${Date.now()}`;
+                        response = await fetch(fallbackUrl, { signal: controller.signal });
+                    }
+                    
+                    clearTimeout(timeoutId);
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    
+                    const reader = response.body.getReader();
+                    const decoder = new TextDecoder();
+                    let fullResponse = '';
                     
                     removeTyping(typingId);
-                    addMessage(text, 'ai');
-                    saveToHistory(message, text, 'text');
+                    const msgId = startStreamingMessage();
+                    
+                    while (true) {
+                        const { done, value } = await reader.read();
+                        if (done) break;
+                        
+                        const chunk = decoder.decode(value, { stream: true });
+                        fullResponse += chunk;
+                        updateStreamingMessage(msgId, fullResponse);
+                    }
+                    
+                    finishStreamingMessage(msgId);
+                    saveToHistory(message, fullResponse, 'text');
+                    conversationContext.push({ role: 'assistant', content: fullResponse });
                 }
             } catch (error) {
                 removeTyping(typingId);
-                addMessage('Üzgünüm bir hata oluştu: ' + error.message + '. Lütfen tekrar deneyin.', 'ai');
+                const errorMsg = error.name === 'AbortError' 
+                    ? '⏱️ İstek iptal edildi veya zaman aşımına uğradı. Lütfen tekrar deneyin.'
+                    : `❌ Bir hata oluştu: ${error.message}. Lütfen başka bir model seçmeyi deneyin veya birkaç saniye bekleyip tekrar sorun.`;
+                addMessage(errorMsg, 'ai', true);
             }
             
             isGenerating = false;
             sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+            sendBtn.removeEventListener('click', stopBtnHandler);
+            sendBtn.addEventListener('click', sendMessage);
             updateSendButton();
+            scrollToBottom();
         }
         
-        function addMessage(content, sender) {
+        function addMessage(content, sender, isError = false) {
             const msgDiv = document.createElement('div');
             msgDiv.className = 'message flex gap-4 ' + (sender === 'user' ? 'justify-end' : '');
             
-            const formattedContent = formatMessage(content);
-            
             if (sender === 'user') {
                 msgDiv.innerHTML = `
-                    <div class="user-msg max-w-[80%] rounded-2xl rounded-br-md px-5 py-3">
-                        <p class="whitespace-pre-wrap">${escapeHtml(content)}</p>
+                    <div class="user-msg max-w-[85%] md:max-w-[75%] rounded-2xl rounded-br-md px-5 py-3.5">
+                        <p class="whitespace-pre-wrap leading-relaxed">${escapeHtml(content)}</p>
                     </div>
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center flex-shrink-0">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center flex-shrink-0 shadow-lg">
                         <i class="fas fa-user"></i>
                     </div>
                 `;
             } else {
+                const badge = isError ? '' : `<span class="model-badge">${MODELS[currentModel]?.name || 'AI'}</span>`;
                 msgDiv.innerHTML = `
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0 shadow-lg">
                         <i class="fas fa-robot"></i>
                     </div>
-                    <div class="ai-msg max-w-[80%] rounded-2xl rounded-bl-md px-5 py-3">
-                        <div class="prose prose-invert max-w-none">${formattedContent}</div>
+                    <div class="ai-msg max-w-[85%] md:max-w-[75%] rounded-2xl rounded-bl-md px-5 py-4 ${isError ? 'border-red-500/30 bg-red-500/5' : ''}">
+                        <div class="mb-1 text-xs text-gray-500">${badge}</div>
+                        <div class="ai-content prose prose-invert prose-sm max-w-none leading-relaxed">${formatMessage(content)}</div>
                     </div>
                 `;
+                highlightCode(msgDiv);
             }
             
             messagesDiv.appendChild(msgDiv);
             scrollToBottom();
+            return msgDiv;
+        }
+        
+        function startStreamingMessage() {
+            const msgId = 'stream-' + Date.now();
+            const msgDiv = document.createElement('div');
+            msgDiv.id = msgId;
+            msgDiv.className = 'message flex gap-4';
+            msgDiv.innerHTML = `
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="ai-msg max-w-[85%] md:max-w-[75%] rounded-2xl rounded-bl-md px-5 py-4">
+                    <div class="mb-1 text-xs text-gray-500">
+                        <span class="model-badge">${MODELS[currentModel]?.name || 'AI'}</span>
+                        <span class="thinking ml-2"><i class="fas fa-circle-notch fa-spin"></i> yanıtlıyor...</span>
+                    </div>
+                    <div class="ai-content prose prose-invert prose-sm max-w-none leading-relaxed"></div>
+                </div>
+            `;
+            messagesDiv.appendChild(msgDiv);
+            scrollToBottom();
+            return msgId;
+        }
+        
+        function updateStreamingMessage(msgId, content) {
+            const msgDiv = document.getElementById(msgId);
+            if (!msgDiv) return;
+            const contentDiv = msgDiv.querySelector('.ai-content');
+            contentDiv.innerHTML = formatMessage(content);
+            scrollToBottom();
+        }
+        
+        function finishStreamingMessage(msgId) {
+            const msgDiv = document.getElementById(msgId);
+            if (!msgDiv) return;
+            const thinking = msgDiv.querySelector('.thinking');
+            if (thinking) thinking.remove();
+            highlightCode(msgDiv);
+            addCopyButtons(msgDiv);
         }
         
         function addImageMessage(imageUrl, prompt) {
             const msgDiv = document.createElement('div');
-            msgDiv.className = 'message flex gap-4';
+            msgDiv.className = 'message flex gap-4 img-msg';
             msgDiv.innerHTML = `
-                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 via-rose-500 to-orange-500 flex items-center justify-center flex-shrink-0 shadow-lg">
                     <i class="fas fa-image"></i>
                 </div>
-                <div class="ai-msg max-w-[80%] rounded-2xl rounded-bl-md px-5 py-3">
-                    <p class="text-sm text-gray-400 mb-2">🎨 Resim üretildi: "${escapeHtml(prompt)}"</p>
-                    <img src="${imageUrl}" alt="${escapeHtml(prompt)}" class="rounded-xl w-full max-w-md shadow-lg cursor-pointer hover:opacity-90 transition-opacity" loading="lazy" onclick="window.open('${imageUrl}', '_blank')">
-                    <a href="${imageUrl}" download="ai-generated-${Date.now()}.png" class="inline-flex items-center gap-2 mt-3 text-sm text-indigo-400 hover:text-indigo-300">
-                        <i class="fas fa-download"></i> Resmi İndir
-                    </a>
+                <div class="ai-msg max-w-[85%] md:max-w-[75%] rounded-2xl rounded-bl-md px-5 py-4 border-pink-500/20">
+                    <div class="mb-2 flex items-center gap-2">
+                        <span class="model-badge bg-pink-500/20 text-pink-300">AI Resim</span>
+                        <span class="text-xs text-gray-500">Pollinations AI</span>
+                    </div>
+                    <p class="text-sm text-gray-300 mb-3">"${escapeHtml(prompt)}"</p>
+                    <div class="relative rounded-xl overflow-hidden bg-slate-800">
+                        <img src="${imageUrl}" alt="${escapeHtml(prompt)}" class="w-full rounded-xl shadow-xl" loading="lazy" onclick="window.open('${imageUrl}', '_blank')">
+                    </div>
+                    <div class="flex gap-2 mt-3 flex-wrap">
+                        <a href="${imageUrl}" download="bedava-ai-${Date.now()}.png" class="inline-flex items-center gap-2 px-3 py-1.5 text-sm bg-indigo-500/20 text-indigo-300 rounded-lg hover:bg-indigo-500/30 transition-colors">
+                            <i class="fas fa-download"></i> İndir
+                        </a>
+                        <button onclick="window.open('${imageUrl}', '_blank')" class="inline-flex items-center gap-2 px-3 py-1.5 text-sm bg-slate-700/50 text-gray-300 rounded-lg hover:bg-slate-700 transition-colors">
+                            <i class="fas fa-expand"></i> Tam Ekran
+                        </button>
+                    </div>
                 </div>
             `;
             messagesDiv.appendChild(msgDiv);
@@ -485,10 +691,10 @@
             typingDiv.id = id;
             typingDiv.className = 'message flex gap-4';
             typingDiv.innerHTML = `
-                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0 shadow-lg">
                     <i class="fas fa-robot"></i>
                 </div>
-                <div class="ai-msg rounded-2xl rounded-bl-md px-5 py-4 flex gap-2">
+                <div class="ai-msg rounded-2xl rounded-bl-md px-5 py-4 flex gap-2 items-center">
                     <div class="typing-dot w-2 h-2 bg-gray-400 rounded-full"></div>
                     <div class="typing-dot w-2 h-2 bg-gray-400 rounded-full"></div>
                     <div class="typing-dot w-2 h-2 bg-gray-400 rounded-full"></div>
@@ -505,9 +711,9 @@
         }
         
         function scrollToBottom() {
-            setTimeout(() => {
+            requestAnimationFrame(() => {
                 chatContainer.scrollTop = chatContainer.scrollHeight;
-            }, 100);
+            });
         }
         
         function escapeHtml(text) {
@@ -519,32 +725,38 @@
         function formatMessage(text) {
             let formatted = escapeHtml(text);
             
-            // Code blocks
-            formatted = formatted.replace(/```([\s\S]*?)```/g, (match, code) => {
-                return `<pre><code>${code.trim()}</code></pre>`;
+            // Code blocks ```
+            formatted = formatted.replace(/```([a-zA-Z0-9_]*)\n?([\s\S]*?)```/g, (match, lang, code) => {
+                return `<pre><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Kopyala</button><code class="language-${lang || 'plaintext'}">${code.trim()}</code></pre>`;
             });
             
-            // Inline code
-            formatted = formatted.replace(/`([^`]+)`/g, '<code class="bg-gray-800 px-1.5 py-0.5 rounded text-pink-400">$1</code>');
+            // Inline code `
+            formatted = formatted.replace(/`([^`]+)`/g, '<code class="bg-slate-800 px-1.5 py-0.5 rounded text-pink-400 text-[13px]">$1</code>');
             
-            // Bold
-            formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            // Bold **text**
+            formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>');
             
-            // Italic
-            formatted = formatted.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            // Italic *text*
+            formatted = formatted.replace(/(^|\s)\*([^*\n]+)\*(?=\s|$)/g, '$1<em>$2</em>');
             
             // Headers
-            formatted = formatted.replace(/^### (.*$)/gm, '<h3 class="text-lg font-bold mt-3 mb-2">$1</h3>');
-            formatted = formatted.replace(/^## (.*$)/gm, '<h2 class="text-xl font-bold mt-4 mb-2">$1</h2>');
-            formatted = formatted.replace(/^# (.*$)/gm, '<h1 class="text-2xl font-bold mt-4 mb-3">$1</h1>');
+            formatted = formatted.replace(/^#### (.*$)/gm, '<h4 class="text-base font-bold mt-3 mb-2 text-white">$1</h4>');
+            formatted = formatted.replace(/^### (.*$)/gm, '<h3 class="text-lg font-bold mt-4 mb-2 text-white">$1</h3>');
+            formatted = formatted.replace(/^## (.*$)/gm, '<h2 class="text-xl font-bold mt-4 mb-2 text-white">$1</h2>');
+            formatted = formatted.replace(/^# (.*$)/gm, '<h1 class="text-2xl font-bold mt-4 mb-3 text-white">$1</h1>');
             
-            // Lists
-            formatted = formatted.replace(/^- (.*$)/gm, '<li class="ml-4 list-disc">$1</li>');
-            formatted = formatted.replace(/^\d+\. (.*$)/gm, '<li class="ml-4 list-decimal">$1</li>');
+            // Blockquotes
+            formatted = formatted.replace(/^> (.*$)/gm, '<blockquote class="border-l-4 border-indigo-500 pl-4 my-2 text-gray-400 italic">$1</blockquote>');
+            
+            // Unordered lists
+            formatted = formatted.replace(/^[-*] (.*$)/gm, '<li class="ml-6 list-disc marker:text-indigo-400 my-0.5">$1</li>');
+            
+            // Ordered lists
+            formatted = formatted.replace(/^\d+\. (.*$)/gm, '<li class="ml-6 list-decimal marker:text-indigo-400 my-0.5">$1</li>');
             
             // Links
-            formatted = formatted.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" class="text-indigo-400 hover:underline">$1</a>');
-            formatted = formatted.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" class="text-indigo-400 hover:underline">$1</a>');
+            formatted = formatted.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 underline">$1</a>');
+            formatted = formatted.replace(/(^|\s)(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 underline">$2</a>');
             
             // Line breaks
             formatted = formatted.replace(/\n/g, '<br>');
@@ -552,14 +764,47 @@
             return formatted;
         }
         
+        function highlightCode(container) {
+            container.querySelectorAll('pre code').forEach(block => {
+                if (window.hljs) {
+                    try { hljs.highlightElement(block); } catch(e) {}
+                }
+            });
+        }
+        
+        function addCopyButtons(container) {
+            container.querySelectorAll('pre').forEach(pre => {
+                if (!pre.querySelector('.copy-btn')) {
+                    const btn = document.createElement('button');
+                    btn.className = 'copy-btn';
+                    btn.innerHTML = '<i class="fas fa-copy"></i> Kopyala';
+                    btn.onclick = () => copyCode(btn);
+                    pre.appendChild(btn);
+                }
+            });
+        }
+        
+        function copyCode(btn) {
+            const code = btn.parentElement.querySelector('code');
+            if (code) {
+                navigator.clipboard.writeText(code.textContent).then(() => {
+                    btn.innerHTML = '<i class="fas fa-check"></i> Kopyalandı!';
+                    setTimeout(() => {
+                        btn.innerHTML = '<i class="fas fa-copy"></i> Kopyala';
+                    }, 2000);
+                });
+            }
+        }
+        
         function saveToHistory(userMsg, aiResponse, type) {
-            const chat = chatHistory.find(c => c.id === currentChatId);
+            let chat = chatHistory.find(c => c.id === currentChatId);
             if (!chat) {
                 chatHistory.unshift({
                     id: currentChatId,
-                    title: userMsg.substring(0, 40) + (userMsg.length > 40 ? '...' : ''),
+                    title: userMsg.substring(0, 50) + (userMsg.length > 50 ? '...' : ''),
                     messages: [],
-                    date: new Date().toISOString()
+                    date: new Date().toISOString(),
+                    model: currentModel
                 });
             }
             
@@ -568,14 +813,21 @@
                 { role: 'assistant', content: aiResponse, type: type }
             );
             
-            localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+            // Keep only last 20 chats
+            chatHistory = chatHistory.slice(0, 20);
+            localStorage.setItem('bedavaAI_history', JSON.stringify(chatHistory));
             renderChatHistory();
         }
         
         function renderChatHistory() {
-            chatHistoryDiv.innerHTML = chatHistory.slice(0, 20).map(chat => `
-                <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-800/50 transition-colors text-sm truncate chat-item flex items-center gap-2" data-id="${chat.id}">
-                    <i class="fas fa-comment text-gray-500"></i>
+            if (chatHistory.length === 0) {
+                chatHistoryDiv.innerHTML = '<p class="text-xs text-gray-600 text-center py-4">Henüz sohbet yok</p>';
+                return;
+            }
+            
+            chatHistoryDiv.innerHTML = chatHistory.slice(0, 15).map((chat, i) => `
+                <button class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800/70 transition-colors text-sm truncate chat-item flex items-center gap-2 ${chat.id === currentChatId ? 'bg-slate-800/50' : ''}" data-id="${chat.id}" title="${escapeHtml(chat.title)}">
+                    <i class="fas fa-comment text-gray-500 text-xs flex-shrink-0"></i>
                     <span class="truncate">${escapeHtml(chat.title)}</span>
                 </button>
             `).join('');
@@ -592,15 +844,18 @@
             currentChatId = chatId;
             welcomeScreen.style.display = 'none';
             messagesDiv.innerHTML = '';
+            conversationContext = [];
             
             chat.messages.forEach(msg => {
                 if (msg.type === 'image') {
-                    addImageMessage(msg.content, "Yüklenen resim");
+                    addImageMessage(msg.content, "Kaydedilen resim");
                 } else {
                     addMessage(msg.content, msg.role === 'user' ? 'user' : 'ai');
+                    conversationContext.push({ role: msg.role, content: msg.content });
                 }
             });
             
+            renderChatHistory();
             closeSidebar();
         }
         
@@ -608,10 +863,13 @@
             messagesDiv.innerHTML = '';
             welcomeScreen.style.display = 'flex';
             currentChatId = Date.now().toString();
+            conversationContext = [];
+            toggleImageMode(false);
+            renderChatHistory();
         }
         
         clearBtn.addEventListener('click', () => {
-            if (confirm('Sohbeti temizlemek istediğine emin misin?')) {
+            if (messagesDiv.children.length > 0 && confirm('Sohbeti temizlemek istediğine emin misin?')) {
                 clearChat();
             }
         });
@@ -623,14 +881,15 @@
             sidebar.classList.add('open');
             overlay.classList.remove('hidden');
         }
-        
         function closeSidebar() {
             sidebar.classList.remove('open');
             overlay.classList.add('hidden');
         }
-        
         menuBtn.addEventListener('click', openSidebar);
         overlay.addEventListener('click', closeSidebar);
+        
+        // Global copy function for inline handlers
+        window.copyCode = copyCode;
     </script>
 </body>
 </html>
